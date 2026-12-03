@@ -1,0 +1,15 @@
+[Unit]
+Description=OSD + VTX control
+After=pigpiod.service
+Wants=pigpiod.service
+
+[Service]
+User=pi
+SupplementaryGroups=video dialout
+WorkingDirectory=/home/pi/osd
+ExecStart=/usr/bin/python3 /home/pi/osd/osd_vtx.py -c /home/pi/osd/config.toml
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

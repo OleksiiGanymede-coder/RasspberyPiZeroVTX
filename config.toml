@@ -1,0 +1,26 @@
+# Налаштування OSD + VTX. Відносні шляхи рахуються від теки з цим файлом.
+
+[display]
+device = "/dev/fb0"
+fps = 10                  # як часто перевіряти, чи треба перемалювати кадр
+refresh_s = 5             # примусове перемальовування, якщо щось затерло кадр
+font = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+background = "#000000"    # колір або ім'я файлу з images_dir
+images_dir = "images"
+state_file = "state.json" # сюди пише команда SAVE
+
+[uart]
+# Канал команд. На Pi Zero W після dtoverlay=disable-bt це PL011 на GPIO14/15.
+port = "/dev/serial0"
+baud = 115200
+
+[vtx]
+enabled = true
+protocol = "smartaudio"   # "smartaudio" або "tramp"
+link = "pigpio"           # "pigpio" (програмний UART на GPIO) або "serial" (USB-UART)
+gpio = 4                  # для link = "pigpio": BCM номер, фізичний пін 7
+serial_port = "/dev/ttyUSB0"  # для link = "serial"
+# baud = 4800             # розкоментувати, якщо VTX потребує іншої швидкості
+# Потужності для SmartAudio 2.0 (рівні 0..3). Для 2.1 таблицю VTX віддає сам.
+sa_power_levels_mw = [25, 200, 500, 800]
+apply_saved = true        # після старту виставити частоту і потужність зі state.json
