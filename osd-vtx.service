@@ -4,10 +4,10 @@ After=pigpiod.service
 Wants=pigpiod.service
 
 [Service]
-User=pi
+User=user
 SupplementaryGroups=video dialout
-WorkingDirectory=/home/pi/osd
-ExecStart=/usr/bin/python3 /home/pi/osd/osd_vtx.py -c /home/pi/osd/config.toml
+WorkingDirectory=/home/user/Desktop/VTX
+ExecStart=/usr/bin/python3 /home/user/Desktop/VTX/osd_vtx.py -c /home/user/Desktop/VTX/config.toml
 Restart=always
 RestartSec=2
 

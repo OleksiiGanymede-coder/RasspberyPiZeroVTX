@@ -58,14 +58,23 @@ VTX працює через програмний UART (pigpio). Якщо зам�
 
 ## Встановлення
 
+Робочий каталог на Pi: `/home/user/Desktop/VTX` (користувач `user`). Проєкт потрапляє туди з репозиторію git,
+бо Pi стоїть в іншій мережі і scp напряму недоступний.
+
 ```
-sudo apt install python3-serial python3-pil python3-numpy pigpio python3-pigpio fonts-dejavu-core
+sudo apt install git python3-serial python3-pil python3-numpy pigpio python3-pigpio fonts-dejavu-core
 sudo systemctl enable --now pigpiod
-mkdir -p ~/osd && cp -r osd_vtx.py config.toml control video vtx images ~/osd/
+mkdir -p ~/Desktop
+git clone https://github.com/OleksiiGanymede-coder/RasspberyPiZeroVTX.git ~/Desktop/VTX
 sudo usermod -aG video,dialout $USER
 ```
 
 Після `usermod` перезайдіть у систему, щоб нові групи запрацювали.
+
+Оновлення після `git push` з ПК:
+```
+cd ~/Desktop/VTX && git pull && python3 check.py && sudo systemctl restart osd-vtx
+```
 
 ## Перевірка і запуск
 
@@ -76,11 +85,12 @@ python3 check.py
 
 Пробний запуск на Pi з докладним журналом:
 ```
-python3 ~/osd/osd_vtx.py -v
+python3 ~/Desktop/VTX/osd_vtx.py -v
 ```
 
-Автозапуск. У `osd-vtx.service` виправте `User` і шляхи, якщо користувач не `pi`:
+Автозапуск. Служба налаштована на користувача `user` і каталог `/home/user/Desktop/VTX`; для іншого користувача виправте `User` і шляхи в `osd-vtx.service`:
 ```
+cd ~/Desktop/VTX
 sudo cp osd-vtx.service /etc/systemd/system/
 sudo systemctl enable --now osd-vtx
 journalctl -u osd-vtx -f
